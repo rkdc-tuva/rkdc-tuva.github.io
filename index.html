@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://rkdc-tuva.github.io/" />
   <meta property="og:title" content="С наступающим Новым 2027 годом! — ГБУЗ РТ «РКДЦ»" />
   <meta property="og:description" content="Откройте праздничную новогоднюю открытку со звуком и тёплыми пожеланиями!" />
-  <meta property="og:image" content="https://rkdc-tuva.github.io/assets/og-cover.jpg?v=2" />
+  <meta property="og:image" content="https://rkdc-tuva.github.io/assets/og-cover.jpg?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" as="image" href="assets/envelope.jpg" />
-  <link rel="preload" as="image" href="assets/hero-bg.jpg" />
+  <link rel="preload" as="image" href="assets/hero-bg.jpg?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -419,16 +419,16 @@
         0 28px 70px rgba(0, 0, 0, 0.58),
         0 0 40px rgba(223, 192, 117, 0.14);
       background-color: #071d3a;
-      background-image: url("assets/hero-bg.jpg");
+      background-image: url("assets/hero-bg.jpg?v=3");
       background-size: cover;
       background-position: center;
-      min-height: min(680px, 84vh);
+      min-height: min(670px, 84vh);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: clamp(86px, 17vw, 128px) clamp(24px, 7vw, 68px) clamp(82px, 16vw, 118px);
+      padding: clamp(56px, 11vw, 84px) clamp(24px, 7vw, 68px) clamp(112px, 22vw, 152px);
     }
 
     /* Тонкая виньетка в центре, чтобы белый и золотой текст звенели чёткостью */
@@ -678,36 +678,53 @@
       margin-bottom: 0;
     }
 
-    /* Благородная подпись */
+    /* Благородная статусная подпись */
     .signature-block {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(232, 203, 132, 0.26);
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(232, 203, 132, 0.28);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .sig-respect {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: 22px;
+      font-size: clamp(22px, 5vw, 26px);
       font-weight: 500;
       color: var(--gold-bright);
+      line-height: 1.2;
     }
 
     .sig-role {
       font-family: "IBM Plex Sans", sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .sig-name {
-      font-size: 18px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(28px, 6.6vw, 35px);
       font-weight: 600;
-      color: #ffffff;
-      letter-spacing: 0.01em;
+      line-height: 1.12;
+      letter-spacing: 0.015em;
+      margin: 2px 0;
+      background: linear-gradient(135deg, #ffffff 0%, #f8e3a8 58%, #dfc075 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .sig-flourish {
+      width: 86px;
+      height: 1px;
+      margin: 6px 0 4px;
+      background: linear-gradient(90deg, rgba(248, 227, 168, 0.78), transparent);
     }
 
     /* Кнопки действий */
@@ -877,7 +894,7 @@
     @media (max-width: 540px) {
       .hero-card {
         min-height: 560px;
-        padding: 96px 20px 88px;
+        padding: 58px 20px 118px;
       }
       .glass-card {
         padding: 26px 20px 26px;
@@ -980,8 +997,7 @@
 
     <!-- Карточка с текстом поздравления -->
     <section class="glass-card reveal-item">
-      <div class="greeting-kicker">Праздничное поздравление</div>
-      <h3 class="greeting-salutation" id="salutation">Дорогие друзья, коллеги и пациенты!</h3>
+      <h3 class="greeting-salutation" id="salutation">Дорогие друзья и коллеги!</h3>
 
       <div class="greeting-body">
         <p>От всей души поздравляем вас с наступающим Новым 2027 годом! Уходящий год подарил немало важных событий, добрых встреч и совместных достижений. Благодарим каждого за доверие, поддержку и тёплое отношение.</p>
@@ -993,6 +1009,7 @@
         <div class="sig-respect">С уважением и наилучшими пожеланиями,</div>
         <div class="sig-role">главный врач ГБУЗ РТ «РКДЦ»</div>
         <div class="sig-name">Айдын Эресович Серен-оол</div>
+        <div class="sig-flourish" aria-hidden="true"></div>
         <div class="sig-role">и коллектив Республиканского консультативно-диагностического центра</div>
       </div>
     </section>
@@ -1076,17 +1093,28 @@
       }
 
       // ============================================================
-      // 2. Музыка: Frank Sinatra — Let It Snow!
+      // 2. Музыка: по умолчанию Frank Sinatra — Let It Snow!
+      //    Для прослушивания вариантов: ?music=2 (ABBA), ?music=3 (Andy Williams)
       // ============================================================
       const audio = document.getElementById("bg-music");
       const musicBtn = document.getElementById("music-toggle");
       const musicLabel = document.getElementById("music-label");
+      const musicChoice = (params.get("music") || "1").trim();
+      const TRACKS = {
+        "1": { src: "assets/music.mp3", label: "Let It Snow" },
+        "2": { src: "assets/music_2.mp3", label: "Happy New Year" },
+        "3": { src: "assets/music_3.mp3", label: "Wonderful Time" }
+      };
+      const activeTrack = TRACKS[musicChoice] || TRACKS["1"];
+      if (audio && activeTrack.src !== "assets/music.mp3") {
+        audio.src = activeTrack.src;
+      }
       let isPlaying = false;
       let fadeTimer = null;
 
       function updateMusicUI() {
         musicBtn.classList.toggle("playing", isPlaying);
-        musicLabel.textContent = isPlaying ? "Let It Snow" : "Вкл. звук";
+        musicLabel.textContent = isPlaying ? activeTrack.label : "Вкл. звук";
       }
 
       function startMusic() {
