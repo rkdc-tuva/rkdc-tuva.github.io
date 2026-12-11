@@ -978,7 +978,7 @@
         </div>
 
         <div id="countdown-wrap">
-          <div class="countdown-label">До Нового 2027 года в Кызыле осталось</div>
+          <div class="countdown-label">До Нового 2027 года осталось</div>
           <div class="countdown-grid" role="timer" aria-live="off">
             <div class="cd-box">
               <div class="cd-num" id="cd-days">00</div>
@@ -1460,8 +1460,7 @@
         if (opened) return;
         opened = true;
         envCard.classList.add("opening");
-        playSfx(sfxOpen, 0.85);
-        startMusic(420);
+        startMusic(0);
 
         // Вспышка бенгальских искр из центра золотой печати
         const rect = envCard.getBoundingClientRect();
@@ -1500,12 +1499,12 @@
       });
       replayBtn.addEventListener("click", closeEnvelope);
       sparkleBtn.addEventListener("click", () => {
-        playSfx(sfxSparkler, 0.78);
+        playSfx(sfxOpen, 0.85);
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(launchCelebrationSparklers, 260);
       });
       heroYear.addEventListener("click", () => {
-        playSfx(sfxSparkler, 0.78);
+        playSfx(sfxOpen, 0.85);
         launchCelebrationSparklers();
       });
 
