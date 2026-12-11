@@ -658,6 +658,10 @@
       margin-bottom: 12px;
     }
 
+    .greeting-card {
+      text-align: center;
+    }
+
     .greeting-salutation {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: clamp(28px, 6.5vw, 38px);
@@ -665,6 +669,7 @@
       line-height: 1.16;
       color: #ffffff;
       margin-bottom: 20px;
+      text-align: center;
     }
 
     .greeting-body p {
@@ -672,6 +677,7 @@
       line-height: 1.76;
       color: var(--text-soft);
       margin-bottom: 16px;
+      text-align: center;
     }
 
     .greeting-body p:last-child {
@@ -685,6 +691,8 @@
       border-top: 1px solid rgba(232, 203, 132, 0.28);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 6px;
     }
 
@@ -721,10 +729,10 @@
     }
 
     .sig-flourish {
-      width: 86px;
+      width: 120px;
       height: 1px;
-      margin: 6px 0 4px;
-      background: linear-gradient(90deg, rgba(248, 227, 168, 0.78), transparent);
+      margin: 8px auto 6px;
+      background: linear-gradient(90deg, transparent, rgba(248, 227, 168, 0.82), transparent);
     }
 
     /* Кнопки действий */
@@ -916,6 +924,8 @@
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
   <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+  <audio id="sfx-open" src="assets/open_sfx.mp3" preload="auto"></audio>
+  <audio id="sfx-sparkler" src="assets/sparkler_sfx.mp3" preload="auto"></audio>
 
   <button id="music-toggle" class="music-btn" type="button" aria-label="Включить или выключить музыку">
     <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -996,7 +1006,7 @@
     </section>
 
     <!-- Карточка с текстом поздравления -->
-    <section class="glass-card reveal-item">
+    <section class="glass-card greeting-card reveal-item">
       <h3 class="greeting-salutation" id="salutation">Дорогие друзья и коллеги!</h3>
 
       <div class="greeting-body">
@@ -1097,8 +1107,20 @@
       //    Для прослушивания вариантов: ?music=2 (ABBA), ?music=3 (Andy Williams)
       // ============================================================
       const audio = document.getElementById("bg-music");
+      const sfxOpen = document.getElementById("sfx-open");
+      const sfxSparkler = document.getElementById("sfx-sparkler");
       const musicBtn = document.getElementById("music-toggle");
       const musicLabel = document.getElementById("music-label");
+
+      function playSfx(el, vol) {
+        if (!el) return;
+        try {
+          el.currentTime = 0;
+          el.volume = vol;
+          const pr = el.play();
+          if (pr && typeof pr.catch === "function") pr.catch(() => {});
+        } catch (_) {}
+      }
       const musicChoice = (params.get("music") || "1").trim();
       const TRACKS = {
         "1": { src: "assets/music.mp3", label: "Let It Snow" },
@@ -1118,21 +1140,28 @@
         musicLabel.textContent = isPlaying ? activeTrack.label : "Вкл. звук";
       }
 
-      function startMusic() {
+      function startMusic(delayFadeMs) {
         if (!audio) return;
         clearInterval(fadeTimer);
-        audio.volume = 0.04;
+        audio.volume = 0.01;
         const p = audio.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
             isPlaying = true;
             updateMusicUI();
-            let v = 0.04;
-            fadeTimer = setInterval(() => {
-              v = Math.min(0.68, v + 0.04);
-              audio.volume = v;
-              if (v >= 0.68) clearInterval(fadeTimer);
-            }, 85);
+            const beginFade = () => {
+              let v = 0.02;
+              fadeTimer = setInterval(() => {
+                v = Math.min(0.68, v + 0.04);
+                audio.volume = v;
+                if (v >= 0.68) clearInterval(fadeTimer);
+              }, 85);
+            };
+            if (delayFadeMs > 0) {
+              setTimeout(beginFade, delayFadeMs);
+            } else {
+              beginFade();
+            }
           }).catch(() => {
             isPlaying = false;
             updateMusicUI();
@@ -1430,7 +1459,8 @@
         if (opened) return;
         opened = true;
         envCard.classList.add("opening");
-        startMusic();
+        playSfx(sfxOpen, 0.85);
+        startMusic(420);
 
         // Вспышка бенгальских искр из центра золотой печати
         const rect = envCard.getBoundingClientRect();
@@ -1469,10 +1499,14 @@
       });
       replayBtn.addEventListener("click", closeEnvelope);
       sparkleBtn.addEventListener("click", () => {
+        playSfx(sfxSparkler, 0.78);
         window.scrollTo({ top: 0, behavior: "smooth" });
         setTimeout(launchCelebrationSparklers, 260);
       });
-      heroYear.addEventListener("click", launchCelebrationSparklers);
+      heroYear.addEventListener("click", () => {
+        playSfx(sfxSparkler, 0.78);
+        launchCelebrationSparklers();
+      });
 
       // ============================================================
       // 5. Плавное появление секций при скролле
