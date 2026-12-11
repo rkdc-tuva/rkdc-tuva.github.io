@@ -925,7 +925,6 @@
 
   <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
   <audio id="sfx-open" src="assets/open_sfx.mp3" preload="auto"></audio>
-  <audio id="sfx-sparkler" src="assets/sparkler_sfx.mp3" preload="auto"></audio>
 
   <button id="music-toggle" class="music-btn" type="button" aria-label="Включить или выключить музыку">
     <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -1103,12 +1102,13 @@
       }
 
       // ============================================================
-      // 2. Музыка: по умолчанию Frank Sinatra — Let It Snow!
-      //    Для прослушивания вариантов: ?music=2 (ABBA), ?music=3 (Andy Williams)
+      // 2. Музыка:
+      //    По умолчанию (1): Frank Sinatra — Let It Snow!
+      //    ?music=magic (или 4): Волшебная новогодняя музыка без слов
+      //    ?music=tuva (или 5): Ишкин оглу — Чаа чыл, амыр-менди
       // ============================================================
       const audio = document.getElementById("bg-music");
       const sfxOpen = document.getElementById("sfx-open");
-      const sfxSparkler = document.getElementById("sfx-sparkler");
       const musicBtn = document.getElementById("music-toggle");
       const musicLabel = document.getElementById("music-label");
 
@@ -1121,13 +1121,13 @@
           if (pr && typeof pr.catch === "function") pr.catch(() => {});
         } catch (_) {}
       }
-      const musicChoice = (params.get("music") || "1").trim();
+      const musicChoice = (params.get("music") || "1").trim().toLowerCase();
       const TRACKS = {
         "1": { src: "assets/music.mp3", label: "Let It Snow" },
-        "2": { src: "assets/music_2.mp3", label: "Happy New Year" },
-        "3": { src: "assets/music_3.mp3", label: "Wonderful Time" },
         "4": { src: "assets/music_4.mp3", label: "Новогодняя" },
-        "5": { src: "assets/music_5.mp3", label: "Чаа чыл" }
+        "magic": { src: "assets/music_4.mp3", label: "Новогодняя" },
+        "5": { src: "assets/music_5.mp3", label: "Чаа чыл" },
+        "tuva": { src: "assets/music_5.mp3", label: "Чаа чыл" }
       };
       const activeTrack = TRACKS[musicChoice] || TRACKS["1"];
       if (audio && activeTrack.src !== "assets/music.mp3") {
@@ -1595,7 +1595,8 @@
       }
 
       shareBtn.addEventListener("click", async () => {
-        const shareUrl = window.location.origin + window.location.pathname;
+        const musicParam = params.get("music");
+        const shareUrl = window.location.origin + window.location.pathname + (musicParam ? ("?music=" + encodeURIComponent(musicParam)) : "");
         const shareData = {
           title: "С наступающим Новым 2027 годом! — ГБУЗ РТ «РКДЦ»",
           text: "Откройте новогоднюю поздравительную открытку от ГБУЗ РТ «РКДЦ»!",
