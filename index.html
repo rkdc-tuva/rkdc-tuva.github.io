@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preload" as="image" href="assets/envelope.jpg" />
-  <link rel="preload" as="image" href="assets/hero-bg.jpg?v=3" />
+  <link rel="preload" as="image" href="assets/hero-bg.jpg?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -30,8 +30,8 @@
       --bg-night: #051326;
       --bg-sapphire: #0b2447;
       --bg-royal: #123666;
-      --glass-bg: rgba(8, 26, 52, 0.76);
-      --glass-soft: rgba(14, 42, 82, 0.56);
+      --glass-bg: linear-gradient(180deg, rgba(11, 33, 66, 0.91) 0%, rgba(7, 22, 46, 0.95) 100%);
+      --glass-soft: rgba(14, 42, 82, 0.72);
       --gold-bright: #f8e3a8;
       --gold: #dfc075;
       --gold-deep: #b98a2e;
@@ -99,9 +99,7 @@
       padding: 9px 15px;
       border-radius: 999px;
       border: 1px solid var(--gold-line-strong);
-      background: rgba(6, 22, 46, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(6, 22, 46, 0.92);
       color: var(--gold-bright);
       font-family: "IBM Plex Sans", sans-serif;
       font-size: 12.5px;
@@ -168,13 +166,14 @@
         radial-gradient(circle at 50% 42%, rgba(25, 76, 145, 0.34) 0%, rgba(5, 19, 38, 0.96) 72%),
         linear-gradient(160deg, #061830 0%, #092144 52%, #041022 100%);
       will-change: opacity, transform;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.68s;
     }
 
     #envelope-screen.hidden {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.035);
       pointer-events: none;
+      visibility: hidden;
     }
 
     .env-header {
@@ -232,7 +231,8 @@
         0 28px 68px rgba(0, 0, 0, 0.62),
         0 0 42px rgba(223, 192, 117, 0.14);
       transform: translateZ(0);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+      will-change: transform;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-card:active {
@@ -240,10 +240,7 @@
     }
 
     .envelope-card.opening {
-      transform: scale(1.04);
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.55),
-        0 0 85px rgba(248, 227, 168, 0.52);
+      transform: scale(1.03);
     }
 
     .envelope-photo {
@@ -388,9 +385,10 @@
       max-width: 700px;
       margin: 0 auto;
       padding: 22px 14px 60px;
+      contain: layout style;
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      transition: opacity 0.85s ease, transform 0.85s ease;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     #card-main.revealed {
@@ -419,16 +417,16 @@
         0 28px 70px rgba(0, 0, 0, 0.58),
         0 0 40px rgba(223, 192, 117, 0.14);
       background-color: #071d3a;
-      background-image: url("assets/hero-bg.jpg?v=3");
+      background-image: url("assets/hero-bg.jpg?v=4");
       background-size: cover;
       background-position: center;
-      min-height: min(670px, 84vh);
+      min-height: min(630px, 80vh);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: clamp(56px, 11vw, 84px) clamp(24px, 7vw, 68px) clamp(112px, 22vw, 152px);
+      padding: clamp(64px, 12vw, 90px) clamp(22px, 6.5vw, 64px) clamp(62px, 11vw, 84px);
     }
 
     /* Тонкая виньетка в центре, чтобы белый и золотой текст звенели чёткостью */
@@ -505,7 +503,7 @@
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
     }
 
-    /* Золотой металлический «2027» с живым световым переливом */
+    /* Золотой металлический «2027» (без тяжёлого drop-shadow для 60fps на Android) */
     .hero-year {
       display: inline-block;
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -515,25 +513,16 @@
       margin: 8px 0 14px;
       cursor: pointer;
       background: linear-gradient(
-        110deg,
-        #c89634 0%,
-        #f2d68a 26%,
-        #fff7db 45%,
-        #e2b95d 60%,
-        #b68425 82%,
-        #f2d68a 100%
+        115deg,
+        #cf9d3a 0%,
+        #f7df99 35%,
+        #fff7db 50%,
+        #e2b95d 68%,
+        #c4912d 100%
       );
-      background-size: 240% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.52));
-      animation: goldFlow 5.5s linear infinite;
-    }
-
-    @keyframes goldFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 240% 50%; }
     }
 
     .gold-rule {
@@ -581,13 +570,11 @@
     }
 
     .cd-box {
-      background: rgba(6, 22, 46, 0.64);
+      background: rgba(6, 22, 46, 0.78);
       border: 1px solid rgba(232, 203, 132, 0.42);
       border-radius: 14px;
       padding: 11px 4px 10px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 18px rgba(0, 0, 0, 0.28);
     }
 
     .cd-num {
@@ -621,19 +608,17 @@
       margin: 0 auto;
     }
 
-    /* Стеклянные карточки (морозное сапфировое стекло, без нейрослопа) */
+    /* Сапфировые карточки (без тяжёлого backdrop-filter для идеальной плавности на Android) */
     .glass-card {
       position: relative;
       margin-top: 22px;
       background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-lg);
       padding: 34px 30px 32px;
       border: 1px solid var(--gold-line);
       box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.46),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 20px 44px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
       overflow: hidden;
     }
 
@@ -716,16 +701,19 @@
     .sig-name {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: clamp(28px, 6.6vw, 35px);
+      font-size: clamp(22px, 5.6vw, 34px);
       font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: 0.015em;
+      line-height: 1.16;
+      letter-spacing: 0.01em;
       margin: 2px 0;
       background: linear-gradient(135deg, #ffffff 0%, #f8e3a8 58%, #dfc075 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .nowrap {
+      white-space: nowrap;
     }
 
     .sig-flourish {
@@ -773,11 +761,9 @@
 
     .btn-glass {
       border: 1px solid var(--gold-line);
-      background: rgba(10, 32, 64, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(10, 32, 64, 0.88);
       color: var(--text-pearl);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .btn-glass:hover {
@@ -901,8 +887,8 @@
 
     @media (max-width: 540px) {
       .hero-card {
-        min-height: 560px;
-        padding: 58px 20px 118px;
+        min-height: 530px;
+        padding: 66px 18px 62px;
       }
       .glass-card {
         padding: 26px 20px 26px;
@@ -1017,7 +1003,7 @@
       <div class="signature-block">
         <div class="sig-respect">С уважением и наилучшими пожеланиями,</div>
         <div class="sig-role">главный врач ГБУЗ РТ «РКДЦ»</div>
-        <div class="sig-name">Айдын Эресович Серен-оол</div>
+        <div class="sig-name">Айдын Эресович <span class="nowrap">Серен&#8209;оол</span></div>
         <div class="sig-flourish" aria-hidden="true"></div>
         <div class="sig-role">и коллектив Республиканского консультативно-диагностического центра</div>
       </div>
@@ -1192,7 +1178,8 @@
       let W = 0, H = 0, DPR = 1;
 
       function resizeCanvas() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        const isMobile = window.innerWidth <= 800;
+        DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = Math.floor(W * DPR);
@@ -1259,29 +1246,30 @@
         makeSnowflakeSprite(48, 2)
       ];
 
-      // Снежинки (3 слоя глубины)
+      // Снежинки (3 слоя глубины, изящный небольшой размер, лёгкие для Android)
+      const isMob = window.innerWidth <= 800;
       const flakes = [];
-      const flakeCount = Math.min(54, Math.max(32, Math.floor(W / 16)));
+      const flakeCount = isMob ? 30 : Math.min(46, Math.max(30, Math.floor(W / 20)));
       for (let i = 0; i < flakeCount; i++) {
         const depth = Math.random(); // 0..1
         flakes.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          size: 8 + depth * 18,
-          vy: 0.45 + depth * 1.15,
-          vx: (Math.random() - 0.5) * 0.45,
+          size: 5.5 + depth * 10.5,
+          vy: 0.42 + depth * 0.95,
+          vx: (Math.random() - 0.5) * 0.38,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.018,
+          spin: (Math.random() - 0.5) * 0.016,
           swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.008 + Math.random() * 0.014,
-          alpha: 0.25 + depth * 0.45,
+          swaySpeed: 0.008 + Math.random() * 0.013,
+          alpha: 0.24 + depth * 0.44,
           sprite: flakeSprites[i % flakeSprites.length]
         });
       }
 
       // Мерцающая золотая пыльца
       const glitters = [];
-      const glitterCount = Math.min(36, Math.max(22, Math.floor(W / 24)));
+      const glitterCount = isMob ? 20 : Math.min(34, Math.max(20, Math.floor(W / 28)));
       for (let i = 0; i < glitterCount; i++) {
         glitters.push({
           x: Math.random() * W,
@@ -1295,7 +1283,7 @@
 
       // Искры бенгальских огней (физика с гравитацией и золотыми хвостами)
       const sparks = [];
-      const MAX_SPARKS = 260;
+      const MAX_SPARKS = isMob ? 110 : 220;
 
       function emitSparklerBurst(cx, cy, count, power) {
         for (let i = 0; i < count; i++) {
@@ -1462,12 +1450,11 @@
         envCard.classList.add("opening");
         startMusic(0);
 
-        // Вспышка бенгальских искр из центра золотой печати
+        // Вспышка бенгальских искр из центра золотой печати (лёгкая для Android)
         const rect = envCard.getBoundingClientRect();
         const sx = rect.left + rect.width * 0.5;
         const sy = rect.top + rect.height * 0.605;
-        emitSparklerBurst(sx, sy, 52, 1.45);
-        setTimeout(() => emitSparklerBurst(sx, sy, 32, 1.15), 220);
+        emitSparklerBurst(sx, sy, isMob ? 28 : 44, 1.35);
 
         setTimeout(() => {
           envScreen.classList.add("hidden");
@@ -1475,8 +1462,12 @@
           cardMain.classList.add("revealed");
           musicBtn.classList.add("visible");
           observeReveals();
-          setTimeout(launchCelebrationSparklers, 360);
-        }, 640);
+          setTimeout(() => {
+            const cx = W / 2;
+            const cy = Math.min(H * 0.36, 300);
+            emitSparklerBurst(cx, cy, isMob ? 26 : 38, 1.25);
+          }, 420);
+        }, 520);
       }
 
       function closeEnvelope() {
