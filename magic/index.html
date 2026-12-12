@@ -882,6 +882,33 @@
       color: var(--text-pearl);
     }
 
+    .author-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      margin-top: 4px;
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: .015em;
+      text-decoration: underline;
+      text-decoration-color: var(--gold-line-strong);
+      text-underline-offset: 4px;
+    }
+    .author-link:hover, .author-link:focus-visible {
+      color: var(--gold-bright);
+      text-decoration-color: currentColor;
+    }
+
+
+    .author-link { cursor:pointer; list-style:none; }
+    .author-link::-webkit-details-marker { display:none; }
+    .author-link::after { content:"⌄"; text-decoration:none; }
+    details[open] .author-link::after { transform:rotate(180deg); }
+    .author-info { color:var(--text-pearl); font-size:14px; letter-spacing:normal; line-height:1.6; }
+    .author-info a { display:block; color:var(--gold-bright); font-size:18px; padding:7px; }
+    .author-info button { font:inherit; background:transparent; color:var(--gold-bright); border:1px solid var(--gold-line-strong); border-radius:24px; padding:9px 18px; min-height:44px; cursor:pointer; }
+
     footer {
       text-align: center;
       margin-top: 26px;
@@ -1104,6 +1131,31 @@
 
     <footer>
       © ГБУЗ РТ «РКДЦ» • С Новым 2027 годом!
+      <details id="author">
+        <summary class="author-link">Связаться с автором открытки</summary>
+        <div class="author-info">
+          Найдите меня в MAX по номеру
+          <a href="tel:+79133488485">+7 913 348-84-85</a>
+          <button type="button" aria-live="polite">Скопировать номер</button>
+        </div>
+      </details>
+      <script>
+        const author = document.getElementById('author');
+        const copyPhone = author.querySelector('button');
+        author.addEventListener('toggle', () => {
+          if (author.open) author.scrollIntoView({block:'nearest'});
+          copyPhone.textContent = 'Скопировать номер';
+        });
+        copyPhone.addEventListener('click', async () => {
+          const phone = author.querySelector('a');
+          try {
+            await navigator.clipboard.writeText(phone.getAttribute('href').slice(4));
+            copyPhone.textContent = 'Номер скопирован';
+          } catch {
+            window.prompt('Скопируйте номер для MAX', phone.textContent);
+          }
+        });
+      </script>
     </footer>
   </main>
 
