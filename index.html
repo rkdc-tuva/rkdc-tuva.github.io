@@ -882,32 +882,50 @@
       color: var(--text-pearl);
     }
 
-    .author-link {
+    .author-wrap {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .author-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 44px;
-      margin-top: 4px;
-      color: var(--gold);
-      font-size: 14px;
-      letter-spacing: .015em;
-      text-decoration: underline;
-      text-decoration-color: var(--gold-line-strong);
-      text-underline-offset: 4px;
-    }
-    .author-link:hover, .author-link:focus-visible {
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 203, 132, 0.34);
+      background: rgba(10, 32, 64, 0.62);
       color: var(--gold-bright);
-      text-decoration-color: currentColor;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
+    .author-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(16, 46, 88, 0.85);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
 
-    .author-link { cursor:pointer; list-style:none; }
-    .author-link::-webkit-details-marker { display:none; }
-    .author-link::after { content:"⌄"; text-decoration:none; }
-    details[open] .author-link::after { transform:rotate(180deg); }
-    .author-info { color:var(--text-pearl); font-size:14px; letter-spacing:normal; line-height:1.6; }
-    .author-info a { display:block; color:var(--gold-bright); font-size:18px; padding:7px; }
-    .author-info button { font:inherit; background:transparent; color:var(--gold-bright); border:1px solid var(--gold-line-strong); border-radius:24px; padding:9px 18px; min-height:44px; cursor:pointer; }
+    .author-btn:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    .author-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
 
     footer {
       text-align: center;
@@ -1130,32 +1148,16 @@
     </section>
 
     <footer>
-      © ГБУЗ РТ «РКДЦ» • С Новым 2027 годом!
-      <details id="author">
-        <summary class="author-link">Связаться с автором открытки</summary>
-        <div class="author-info">
-          Найдите меня в MAX по номеру
-          <a href="tel:+79133488485">+7 913 348-84-85</a>
-          <button type="button" aria-live="polite">Скопировать номер</button>
-        </div>
-      </details>
-      <script>
-        const author = document.getElementById('author');
-        const copyPhone = author.querySelector('button');
-        author.addEventListener('toggle', () => {
-          if (author.open) author.scrollIntoView({block:'nearest'});
-          copyPhone.textContent = 'Скопировать номер';
-        });
-        copyPhone.addEventListener('click', async () => {
-          const phone = author.querySelector('a');
-          try {
-            await navigator.clipboard.writeText(phone.getAttribute('href').slice(4));
-            copyPhone.textContent = 'Номер скопирован';
-          } catch {
-            window.prompt('Скопируйте номер для MAX', phone.textContent);
-          }
-        });
-      </script>
+      <div>© ГБУЗ РТ «РКДЦ» • С Новым 2027 годом!</div>
+      <div class="author-wrap">
+        <a class="author-btn" href="https://yoreel.ru/" target="_blank" rel="noopener noreferrer">
+          <span>Создано в студии «Йөрээл»</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
     </footer>
   </main>
 
